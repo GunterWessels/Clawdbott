@@ -39,6 +39,7 @@ function ensureExecutable(targetPath) {
   }
 }
 
+
 function hasGit(repoRoot) {
   const result = spawnSync("git", ["--version"], { cwd: repoRoot, stdio: "ignore" });
   return result.status === 0;
