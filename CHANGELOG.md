@@ -8,6 +8,8 @@ Docs: https://docs.clawd.bot
 - Docs: expand FAQ (migration, scheduling, concurrency, model recommendations, OpenAI subscription auth, Pi sizing, hackable install, docs SSL workaround).
 - Docs: add verbose installer troubleshooting guidance.
 - Docs: update Fly.io guide notes.
+- Telegram: treat DM topics as separate sessions and keep DM history limits stable with thread suffixes.
+- Telegram: add verbose raw-update logging for inbound Telegram updates.
 
 ### Fixes
 - Web UI: hide internal `message_id` hints in chat bubbles.
