@@ -158,6 +158,28 @@ function buildChatCommands(): ChatCommandDefinition[] {
       textAlias: "/status",
     }),
     defineChatCommand({
+      key: "card",
+      nativeName: "card",
+      description: "Send a rich card message (LINE).",
+      textAlias: "/card",
+      acceptsArgs: true,
+      args: [
+        {
+          name: "type",
+          description: "Card type: info, image, action, list, receipt, confirm, buttons",
+          type: "string",
+          required: true,
+          choices: ["info", "image", "action", "list", "receipt", "confirm", "buttons"],
+        },
+        {
+          name: "content",
+          description: "Card content (quoted arguments)",
+          type: "string",
+          captureRemaining: true,
+        },
+      ],
+    }),
+    defineChatCommand({
       key: "allowlist",
       description: "List/add/remove allowlist entries.",
       textAlias: "/allowlist",
@@ -268,27 +290,6 @@ function buildChatCommands(): ChatCommandDefinition[] {
           description: "off, tokens, full, or cost",
           type: "string",
           choices: ["off", "tokens", "full", "cost"],
-        },
-      ],
-      argsMenu: "auto",
-    }),
-    defineChatCommand({
-      key: "tts",
-      nativeName: "tts",
-      description: "Control text-to-speech (TTS).",
-      textAlias: "/tts",
-      args: [
-        {
-          name: "action",
-          description: "on | off | status | provider | limit | summary | audio | help",
-          type: "string",
-          choices: ["on", "off", "status", "provider", "limit", "summary", "audio", "help"],
-        },
-        {
-          name: "value",
-          description: "Provider, limit, or text",
-          type: "string",
-          captureRemaining: true,
         },
       ],
       argsMenu: "auto",

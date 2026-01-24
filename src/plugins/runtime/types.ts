@@ -19,11 +19,6 @@ type SaveMediaBuffer = typeof import("../../media/store.js").saveMediaBuffer;
 type BuildMentionRegexes = typeof import("../../auto-reply/reply/mentions.js").buildMentionRegexes;
 type MatchesMentionPatterns =
   typeof import("../../auto-reply/reply/mentions.js").matchesMentionPatterns;
-type MatchesMentionWithExplicit =
-  typeof import("../../auto-reply/reply/mentions.js").matchesMentionWithExplicit;
-type ShouldAckReaction = typeof import("../../channels/ack-reactions.js").shouldAckReaction;
-type RemoveAckReactionAfterReply =
-  typeof import("../../channels/ack-reactions.js").removeAckReactionAfterReply;
 type ResolveChannelGroupPolicy =
   typeof import("../../config/group-policy.js").resolveChannelGroupPolicy;
 type ResolveChannelGroupRequireMention =
@@ -37,9 +32,6 @@ type ResolveCommandAuthorizedFromAuthorizers =
 type ResolveTextChunkLimit = typeof import("../../auto-reply/chunk.js").resolveTextChunkLimit;
 type ChunkMarkdownText = typeof import("../../auto-reply/chunk.js").chunkMarkdownText;
 type ChunkText = typeof import("../../auto-reply/chunk.js").chunkText;
-type ResolveMarkdownTableMode =
-  typeof import("../../config/markdown-tables.js").resolveMarkdownTableMode;
-type ConvertMarkdownTables = typeof import("../../markdown/tables.js").convertMarkdownTables;
 type HasControlCommand = typeof import("../../auto-reply/command-detection.js").hasControlCommand;
 type IsControlCommandMessage =
   typeof import("../../auto-reply/command-detection.js").isControlCommandMessage;
@@ -56,7 +48,6 @@ type FormatInboundEnvelope = typeof import("../../auto-reply/envelope.js").forma
 type ResolveEnvelopeFormatOptions =
   typeof import("../../auto-reply/envelope.js").resolveEnvelopeFormatOptions;
 type ResolveStateDir = typeof import("../../config/paths.js").resolveStateDir;
-type RecordInboundSession = typeof import("../../channels/session.js").recordInboundSession;
 type RecordSessionMetaFromInbound =
   typeof import("../../config/sessions.js").recordSessionMetaFromInbound;
 type ResolveStorePath = typeof import("../../config/sessions.js").resolveStorePath;
@@ -140,6 +131,18 @@ type HandleWhatsAppAction =
 type CreateWhatsAppLoginTool =
   typeof import("../../channels/plugins/agent-tools/whatsapp-login.js").createWhatsAppLoginTool;
 
+// LINE channel types
+type ListLineAccountIds = typeof import("../../line/accounts.js").listLineAccountIds;
+type ResolveDefaultLineAccountId =
+  typeof import("../../line/accounts.js").resolveDefaultLineAccountId;
+type ResolveLineAccount = typeof import("../../line/accounts.js").resolveLineAccount;
+type NormalizeLineAccountId = typeof import("../../line/accounts.js").normalizeAccountId;
+type ProbeLineBot = typeof import("../../line/probe.js").probeLineBot;
+type SendMessageLine = typeof import("../../line/send.js").sendMessageLine;
+type PushMessageLine = typeof import("../../line/send.js").pushMessageLine;
+type PushFlexMessage = typeof import("../../line/send.js").pushFlexMessage;
+type MonitorLineProvider = typeof import("../../line/monitor.js").monitorLineProvider;
+
 export type RuntimeLogger = {
   debug?: (message: string) => void;
   info: (message: string) => void;
@@ -177,8 +180,6 @@ export type PluginRuntime = {
       chunkText: ChunkText;
       resolveTextChunkLimit: ResolveTextChunkLimit;
       hasControlCommand: HasControlCommand;
-      resolveMarkdownTableMode: ResolveMarkdownTableMode;
-      convertMarkdownTables: ConvertMarkdownTables;
     };
     reply: {
       dispatchReplyWithBufferedBlockDispatcher: DispatchReplyWithBufferedBlockDispatcher;
@@ -211,17 +212,11 @@ export type PluginRuntime = {
       resolveStorePath: ResolveStorePath;
       readSessionUpdatedAt: ReadSessionUpdatedAt;
       recordSessionMetaFromInbound: RecordSessionMetaFromInbound;
-      recordInboundSession: RecordInboundSession;
       updateLastRoute: UpdateLastRoute;
     };
     mentions: {
       buildMentionRegexes: BuildMentionRegexes;
       matchesMentionPatterns: MatchesMentionPatterns;
-      matchesMentionWithExplicit: MatchesMentionWithExplicit;
-    };
-    reactions: {
-      shouldAckReaction: ShouldAckReaction;
-      removeAckReactionAfterReply: RemoveAckReactionAfterReply;
     };
     groups: {
       resolveGroupPolicy: ResolveChannelGroupPolicy;
@@ -293,6 +288,17 @@ export type PluginRuntime = {
       monitorWebChannel: MonitorWebChannel;
       handleWhatsAppAction: HandleWhatsAppAction;
       createLoginTool: CreateWhatsAppLoginTool;
+    };
+    line: {
+      listLineAccountIds: ListLineAccountIds;
+      resolveDefaultLineAccountId: ResolveDefaultLineAccountId;
+      resolveLineAccount: ResolveLineAccount;
+      normalizeAccountId: NormalizeLineAccountId;
+      probeLineBot: ProbeLineBot;
+      sendMessageLine: SendMessageLine;
+      pushMessageLine: PushMessageLine;
+      pushFlexMessage: PushFlexMessage;
+      monitorLineProvider: MonitorLineProvider;
     };
   };
   logging: {
