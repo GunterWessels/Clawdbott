@@ -21,6 +21,19 @@ export function isEmptyAssistantMessageContent(
   });
 }
 
+/**
+ * Sanitizes session messages before sending to LLM APIs.
+ *
+ * NOTE: Despite the name, this function handles more than just images.
+ * It performs general session message sanitization including:
+ * - Image resizing/format normalization
+ * - Tool call ID sanitization for strict providers
+ * - Empty text block filtering
+ * - Thinking signature handling
+ * - Tool call arguments normalization (ensuring input/arguments field exists)
+ *
+ * The name is historical - consider renaming to sanitizeSessionMessages.
+ */
 export async function sanitizeSessionMessagesImages(
   messages: AgentMessage[],
   label: string,
@@ -122,7 +135,18 @@ export async function sanitizeSessionMessagesImages(
         if (finalContent.length === 0) {
           continue;
         }
-        out.push({ ...assistantMsg, content: finalContent });
+        // Ensure tool calls have arguments field (Cloud Code Assist requires tool_use.input)
+        const normalizedContent = finalContent.map((block) => {
+          if (!block || typeof block !== "object") return block;
+          const rec = block as { type?: unknown; arguments?: unknown; input?: unknown };
+          if (rec.type === "toolCall" || rec.type === "toolUse" || rec.type === "functionCall") {
+            if (rec.arguments === undefined && rec.input === undefined) {
+              return { ...block, arguments: {} };
+            }
+          }
+          return block;
+        }) as typeof assistantMsg.content;
+        out.push({ ...assistantMsg, content: normalizedContent });
         continue;
       }
     }
