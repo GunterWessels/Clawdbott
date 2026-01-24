@@ -15,6 +15,7 @@ Docs: https://docs.clawd.bot
 - Web UI: hide internal `message_id` hints in chat bubbles.
 - Heartbeat: normalize target identifiers for consistent routing.
 - Tests: cap Vitest workers on CI macOS to reduce timeouts.
+- Tests: avoid fake-timer dependency in embedded runner stream mock to reduce CI flakes.
 
 ## 2026.1.23-1
 
