@@ -8,10 +8,15 @@ Docs: https://docs.clawd.bot
 - Docs: expand FAQ (migration, scheduling, concurrency, model recommendations, OpenAI subscription auth, Pi sizing, hackable install, docs SSL workaround).
 - Docs: add verbose installer troubleshooting guidance.
 - Docs: update Fly.io guide notes.
+- Telegram: treat DM topics as separate sessions and keep DM history limits stable with thread suffixes.
+- Telegram: add verbose raw-update logging for inbound Telegram updates.
 
 ### Fixes
 - Web UI: hide internal `message_id` hints in chat bubbles.
 - Heartbeat: normalize target identifiers for consistent routing.
+- Tests: cap Vitest workers on CI macOS to reduce timeouts.
+- Tests: avoid fake-timer dependency in embedded runner stream mock to reduce CI flakes.
+- Tests: increase embedded runner ordering test timeout to reduce CI flakes.
 
 ## 2026.1.23-1
 
